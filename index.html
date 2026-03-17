@@ -1174,6 +1174,235 @@
     margin-bottom: 12px;
     display: block;
   }
+
+  /* ============================================
+     HERO: DEVELOPMENT LIFECYCLE
+     ============================================ */
+  .dev-lifecycle {
+    width: 100%;
+    max-width: 780px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .dev-lifecycle-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--coral);
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  /* Top row: stage boxes + arrows */
+  .dl-stages {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    position: relative;
+  }
+
+  .dl-stage {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .dl-stage-box {
+    background: var(--bg-white);
+    border: 1.5px solid var(--border);
+    border-radius: 3px;
+    padding: 18px 14px;
+    text-align: center;
+    width: 100%;
+    max-width: 160px;
+    position: relative;
+    z-index: 2;
+    transition: border-color 0.3s ease;
+  }
+
+  .dl-stage-box:hover {
+    border-color: var(--coral-border);
+  }
+
+  .dl-stage-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+  }
+
+  .dl-stage-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-dark);
+  }
+
+  .dl-arrow {
+    flex: 0 0 32px;
+    height: 1px;
+    background: var(--border);
+    position: relative;
+    z-index: 1;
+  }
+
+  .dl-arrow::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: -4px;
+    border: 4px solid transparent;
+    border-left: 6px solid var(--coral);
+  }
+
+  /* Bottom row: principle cards hanging below stages */
+  .dl-principles {
+    display: flex;
+    gap: 0;
+    margin-top: 0;
+  }
+
+  .dl-principle-slot {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 4px;
+  }
+
+  /* Spacers match arrows */
+  .dl-arrow-spacer {
+    flex: 0 0 32px;
+  }
+
+  .dl-connector {
+    width: 1px;
+    height: 20px;
+    background: repeating-linear-gradient(180deg, var(--text-faint) 0px, var(--text-faint) 3px, transparent 3px, transparent 7px);
+  }
+
+  .dl-principle-card {
+    background: var(--bg-white);
+    border-radius: 3px;
+    padding: 14px 14px;
+    width: 100%;
+    max-width: 180px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    transition: transform 0.2s ease;
+  }
+
+  .dl-principle-card:hover {
+    transform: translateY(2px);
+  }
+
+  .dl-principle-card.p1 {
+    border: 1px solid var(--green-border);
+    border-top: 3px solid var(--green);
+  }
+  .dl-principle-card.p2 {
+    border: 1px solid var(--blue-border);
+    border-top: 3px solid var(--blue);
+  }
+  .dl-principle-card.p3 {
+    border: 1px solid var(--amber-border);
+    border-top: 3px solid var(--amber);
+  }
+  .dl-principle-card.p4 {
+    border: 1px solid var(--coral-border);
+    border-top: 3px solid var(--coral);
+  }
+  .dl-principle-card.p5 {
+    border: 1px solid var(--cyan-border);
+    border-top: 3px solid var(--cyan);
+  }
+
+  .dl-principle-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .dl-principle-card.p1 .dl-principle-num { color: var(--green); }
+  .dl-principle-card.p2 .dl-principle-num { color: var(--blue); }
+  .dl-principle-card.p3 .dl-principle-num { color: var(--amber); }
+  .dl-principle-card.p4 .dl-principle-num { color: var(--coral); }
+  .dl-principle-card.p5 .dl-principle-num { color: var(--cyan); }
+
+  .dl-principle-desc {
+    font-size: 12px;
+    color: var(--text-mid);
+    line-height: 1.5;
+  }
+
+  .dl-principle-desc strong {
+    color: var(--text-dark);
+    font-weight: 600;
+  }
+
+  /* Two-card column for stages with 2 principles */
+  .dl-two-cards {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+  }
+
+  /* Empty stage indicator */
+  .dl-empty-stage {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    color: var(--text-faint);
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 12px 0;
+    font-style: italic;
+  }
+
+  /* Loop-back arrow */
+  .dl-loop-back {
+    position: relative;
+    height: 36px;
+    margin-top: 16px;
+  }
+
+  .dl-loop-back svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .dl-loop-back .loop-path {
+    fill: none;
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+  }
+
+  .dl-loop-back .loop-head {
+    fill: var(--coral);
+  }
+
+  .dl-loop-label {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'DM Mono', monospace;
+    font-size: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text-faint);
+    background: var(--bg);
+    padding: 2px 10px;
+  }
 </style>
 </head>
 <body>
@@ -1188,50 +1417,106 @@
     <p>Imagine an F1 car with no track, no finish line and no barriers, just raw power on open ground. Everyone watching is blown away because it's fast and loud and looks incredible. But there's no goal, no way to know if it's even heading in the right direction, and without the fanfare of the track to notice, eventually it silently crashes into a mountain.</p>
     <p>Now put that same car on a track with the same engine and the same speed. But here, the finish line tells you when you've won, the barriers nudge you back when you drift and keep you pointed in the direction of the finish line, and the telemetry tells you what to tune between laps.</p>
     <p>That's the difference between an AI system built without evals and one built with them. It allows you to peek into the black box inner workings of an LLM. To productionise solutions, you have to go beyond shipping LLM-powered features that look great in demos but have no measurable definition of success and no way to catch failures before users do.</p>
-    <p class="closing-line">Eval-driven development plants you firmly on this track.</p>
+    <p class="closing-line">Eval-driven development plants you firmly on this track. Here are five principles that map across the AI development lifecycle, from understanding the problem through to production.</p>
   </div>
 </div>
 
-<section class="slide slide--hero">
-  <div class="hero-banner">
-    <div class="hero-half chaos">
-      <div class="hero-label">Without evals</div>
-      <div class="hero-icon">
-        <div class="chaos-visual">
-          <div class="car-dot"></div>
-          <div class="scatter-line"></div>
-          <div class="scatter-line"></div>
-          <div class="scatter-line"></div>
-          <div class="scatter-line"></div>
-          <div class="scatter-line"></div>
-          <div class="scatter-line"></div>
-          <span class="question-mark">?</span>
-          <span class="question-mark">?</span>
-          <span class="question-mark">?</span>
-          <span class="question-mark">?</span>
-          <span class="crash">CRASH IMMINENT</span>
+<section class="slide slide--warm">
+  <div class="dev-lifecycle">
+    <div class="dev-lifecycle-label">AI Development Lifecycle</div>
+
+    <!-- Stage boxes row -->
+    <div class="dl-stages">
+      <div class="dl-stage">
+        <div class="dl-stage-box">
+          <div class="dl-stage-number">Stage 1</div>
+          <div class="dl-stage-name">Understand problem</div>
         </div>
       </div>
-      <div class="hero-title">Raw power,<br>no direction</div>
-      <div class="hero-subtitle">Fast, loud, impressive in demos. No finish line. No barriers. Silently crashes into a mountain.</div>
+      <div class="dl-arrow"></div>
+      <div class="dl-stage">
+        <div class="dl-stage-box">
+          <div class="dl-stage-number">Stage 2</div>
+          <div class="dl-stage-name">Define evals</div>
+        </div>
+      </div>
+      <div class="dl-arrow"></div>
+      <div class="dl-stage">
+        <div class="dl-stage-box">
+          <div class="dl-stage-number">Stage 3</div>
+          <div class="dl-stage-name">Build prototype</div>
+        </div>
+      </div>
+      <div class="dl-arrow"></div>
+      <div class="dl-stage">
+        <div class="dl-stage-box">
+          <div class="dl-stage-number">Stage 4</div>
+          <div class="dl-stage-name">Production</div>
+        </div>
+      </div>
     </div>
-    <div class="hero-divider"></div>
-    <div class="hero-half order">
-      <div class="hero-label">With evals</div>
-      <div class="hero-icon">
-        <div class="order-visual">
-          <div class="barrier top"></div>
-          <div class="track"></div>
-          <div class="trail"></div>
-          <div class="car-dot"></div>
-          <div class="barrier bottom"></div>
-          <div class="finish-line"></div>
-          <div class="telemetry">LAP 12/58<br>P1 +0.342s<br>EVAL: PASS</div>
-          <div class="telemetry-right">DRIFT: 0.02<br>ON TRACK</div>
+
+    <!-- Principle cards row -->
+    <div class="dl-principles">
+      <div class="dl-principle-slot">
+        <div class="dl-connector"></div>
+        <div class="dl-principle-card p1">
+          <div class="dl-principle-num">Principle 1</div>
+          <div class="dl-principle-desc">Define what <strong>good</strong> looks like as a <strong>testable criterion</strong> before writing a line of code</div>
         </div>
       </div>
-      <div class="hero-title">Same engine,<br>clear track</div>
-      <div class="hero-subtitle">Finish line defines success. Barriers catch drift. Telemetry tells you what to tune.</div>
+
+      <div class="dl-arrow-spacer"></div>
+
+      <div class="dl-principle-slot">
+        <div class="dl-connector"></div>
+        <div class="dl-two-cards">
+          <div class="dl-principle-card p2">
+            <div class="dl-principle-num">Principle 2</div>
+            <div class="dl-principle-desc">Eval every <strong>stage</strong> not just the output: <strong>code-based</strong>, <strong>LLM judge</strong>, human review</div>
+          </div>
+          <div class="dl-principle-card p3">
+            <div class="dl-principle-num">Principle 3</div>
+            <div class="dl-principle-desc">Ask <strong>yes/no</strong> not "rate 1-5". Three <strong>binary</strong> evals beat one score you don't trust</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dl-arrow-spacer"></div>
+
+      <div class="dl-principle-slot">
+        <div class="dl-connector"></div>
+        <div class="dl-empty-stage">Informed by evals</div>
+      </div>
+
+      <div class="dl-arrow-spacer"></div>
+
+      <div class="dl-principle-slot">
+        <div class="dl-connector"></div>
+        <div class="dl-two-cards">
+          <div class="dl-principle-card p4">
+            <div class="dl-principle-num">Principle 4</div>
+            <div class="dl-principle-desc">Read actual <strong>traces</strong> to tell <strong>spec failures</strong> from <strong>generalisation failures</strong>. Different root cause, different fix</div>
+          </div>
+          <div class="dl-principle-card p5">
+            <div class="dl-principle-num">Principle 5</div>
+            <div class="dl-principle-desc"><strong>Regression tests</strong> catch what you've seen. <strong>Production monitoring</strong> catches what you haven't. Humans catch what neither can</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Loop-back arrow -->
+    <div class="dl-loop-back">
+      <svg viewBox="0 0 780 36" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="loop-arrow" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto">
+            <polygon points="8 0, 0 3, 8 6" class="loop-head"/>
+          </marker>
+        </defs>
+        <path d="M 680,4 Q 740,4 740,18 Q 740,32 390,32 Q 40,32 40,18 Q 40,4 100,4" class="loop-path" marker-end="url(#loop-arrow)"/>
+      </svg>
+      <span class="dl-loop-label">Continuous cycle</span>
     </div>
   </div>
 </section>
@@ -1361,7 +1646,7 @@
         <div class="seq-arrow"></div>
         <div class="seq-step"><div class="seq-step-box"><div class="seq-step-label">Step 2</div><div class="seq-step-name">Generation</div><div class="seq-step-desc">Draft answer from retrieved documents</div></div></div>
         <div class="seq-arrow"></div>
-        <div class="seq-step"><div class="seq-step-box"><div class="seq-step-label">Step 3</div><div class="seq-step-name">LLM-as-Judge</div><div class="seq-step-desc">Evaluate faithfulness and tone</div></div></div>
+        <div class="seq-step"><div class="seq-step-box"><div class="seq-step-label">Step 3</div><div class="seq-step-name">Safety</div><div class="seq-step-desc">Check tone, compliance, hallucination</div></div></div>
         <div class="seq-arrow"></div>
         <div class="seq-marker"><div class="seq-marker-dot"></div><div class="seq-marker-label">Response</div></div>
       </div>
@@ -1444,7 +1729,7 @@
         <div class="comparison-title">Binary evaluators</div>
         <div class="binary-evals">
           <div class="binary-eval-item"><span class="binary-eval-question">Cited correct policy?</span><span class="binary-eval-answer pass">YES</span></div>
-          <div class="binary-eval-item"><span class="binary-eval-question">Hallucinated content?</span><span class="binary-eval-answer fail">YES</span></div>
+          <div class="binary-eval-item"><span class="binary-eval-question">Hallucinated content?</span><span class="binary-eval-answer pass">NO</span></div>
           <div class="binary-eval-item"><span class="binary-eval-question">Tone appropriate?</span><span class="binary-eval-answer pass">YES</span></div>
         </div>
         <div class="binary-tagline">Three binary evals you trust beat one score you don't.</div>
